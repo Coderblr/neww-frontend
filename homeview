@@ -1,0 +1,349 @@
+import React, { useEffect, useState } from "react";
+
+export default function WelcomePage({ onNavigate }) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    // 🔥 Remove default body spacing (fixes white gap)
+    document.body.style.margin = "0";
+    document.body.style.padding = "0";
+
+    const handleResize = () => setIsMobile(window.innerWidth < 1024);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return (
+    <div style={styles.container}>
+      
+      {/* ===== BACKGROUND STACK ===== */}
+      <div style={{ ...styles.bgLayer, ...styles.rectangle1 }} />
+      <div style={{ ...styles.bgLayer, ...styles.maskGroup }} />
+      <div style={{ ...styles.bgLayer, ...styles.rectangleOverlay }} />
+
+      {/* ===== CONTENT ===== */}
+      <div style={styles.contentWrapper}>
+        
+        {/* NAVBAR */}
+        <nav style={styles.navbar}>
+          <img src="/sbi-logo.png" alt="SBI" style={styles.logo} />
+
+          <div style={styles.navButtons}>
+            <button
+              style={styles.signIn}
+              onClick={() => onNavigate("login")}
+            >
+              Sign In
+            </button>
+            <button
+              style={styles.getStarted}
+              onClick={() => onNavigate("register")}
+            >
+              Get Started
+            </button>
+          </div>
+        </nav>
+
+        {/* HERO SECTION */}
+        <div
+          style={{
+            ...styles.heroSection,
+            flexDirection: isMobile ? "column" : "row",
+            textAlign: isMobile ? "center" : "left",
+          }}
+        >
+          {/* LEFT */}
+          <div style={styles.heroLeft}>
+            <div style={styles.tag}>Automated Test Data Platform</div>
+
+            <h1 style={styles.heading}>
+              Advanced <span style={{ color: "#00cfff" }}>Banking</span>
+              <br />
+              Test <span style={{ color: "#00cfff" }}>Data</span> Creation
+            </h1>
+
+            <p style={styles.subtext}>
+              Streamline your testing workflow with automated CIF, CCOD and
+              deposit account generation
+            </p>
+
+            <div style={styles.heroButtons}>
+              <button
+                style={styles.primaryBtn}
+                onClick={() => onNavigate("login")}
+              >
+                Get Started
+              </button>
+              <button
+                style={styles.secondaryBtn}
+                onClick={() => onNavigate("register")}
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          {/* RIGHT */}
+          <div style={styles.heroRight}>
+            <div style={styles.glow}></div>
+            <img
+              src="/Mask Group 89.png"
+              alt="Dashboard"
+              style={styles.dashboard}
+            />
+          </div>
+        </div>
+
+        {/* FEATURES */}
+        <div
+          style={{
+            ...styles.features,
+            gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+          }}
+        >
+          <div style={styles.featureCard}>
+            <div style={styles.iconCircle}>🔒</div>
+            <div>
+              <h4 style={styles.featureTitle}>Secure and Reliable</h4>
+              <p style={styles.featureDesc}>
+                Enterprise grade security for your test data
+              </p>
+            </div>
+          </div>
+
+          <div style={styles.featureCard}>
+            <div style={styles.iconCircle}>⚡</div>
+            <div>
+              <h4 style={styles.featureTitle}>High Performance</h4>
+              <p style={styles.featureDesc}>
+                Generate test data at scale efficiently
+              </p>
+            </div>
+          </div>
+
+          <div style={styles.featureCard}>
+            <div style={styles.iconCircle}>📋</div>
+            <div>
+              <h4 style={styles.featureTitle}>Complete Records</h4>
+              <p style={styles.featureDesc}>
+                Full CIF and account data creation
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* FOOTER */}
+        <div style={styles.footer}>
+          © 2025 State Bank of India. All rights reserved.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= STYLES ================= */
+
+const styles = {
+  container: {
+    position: "relative",
+    minHeight: "100vh",
+    width: "100vw",
+    overflowX: "hidden",
+    backgroundColor: "#041c33", // fallback
+    fontFamily: "Inter, sans-serif",
+    color: "white",
+  },
+
+  bgLayer: {
+    position: "fixed",   // 🔥 important fix
+    top: 0,
+    left: 0,
+    width: "100vw",
+    height: "100vh",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  },
+
+  rectangle1: {
+    backgroundImage: "url('/Rectangle 1.png')",
+    zIndex: 1,
+  },
+
+  maskGroup: {
+    backgroundImage: "url('/Mask Group 89.png')",
+    zIndex: 2,
+  },
+
+  rectangleOverlay: {
+    backgroundImage: "url('/Rectangle 14199.png')",
+    zIndex: 3,
+  },
+
+  contentWrapper: {
+    position: "relative",
+    zIndex: 5,
+    padding: "0 60px",
+  },
+
+  navbar: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "30px 0",
+  },
+
+  logo: {
+    height: "50px",
+  },
+
+  navButtons: {
+    display: "flex",
+    gap: "20px",
+  },
+
+  signIn: {
+    padding: "10px 28px",
+    borderRadius: "30px",
+    border: "1px solid rgba(255,255,255,0.6)",
+    background: "transparent",
+    color: "white",
+    cursor: "pointer",
+  },
+
+  getStarted: {
+    padding: "10px 28px",
+    borderRadius: "30px",
+    border: "none",
+    background: "#ffd60a",
+    color: "#0a1e3a",
+    fontWeight: "600",
+    cursor: "pointer",
+  },
+
+  heroSection: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: "50px",
+    gap: "40px",
+  },
+
+  heroLeft: {
+    maxWidth: "600px",
+  },
+
+  tag: {
+    fontSize: "14px",
+    letterSpacing: "1px",
+    opacity: 0.8,
+  },
+
+  heading: {
+    fontSize: "48px",
+    lineHeight: "1.2",
+    marginTop: "20px",
+  },
+
+  subtext: {
+    marginTop: "20px",
+    opacity: 0.8,
+    lineHeight: "1.6",
+  },
+
+  heroButtons: {
+    display: "flex",
+    gap: "20px",
+    marginTop: "30px",
+    flexWrap: "wrap",
+  },
+
+  primaryBtn: {
+    padding: "12px 30px",
+    borderRadius: "30px",
+    border: "none",
+    background: "#ffd60a",
+    color: "#0a1e3a",
+    fontWeight: "600",
+    cursor: "pointer",
+  },
+
+  secondaryBtn: {
+    padding: "12px 30px",
+    borderRadius: "30px",
+    border: "1px solid rgba(255,255,255,0.6)",
+    background: "transparent",
+    color: "white",
+    cursor: "pointer",
+  },
+
+  heroRight: {
+    flex: 1,
+    position: "relative",
+    display: "flex",
+    justifyContent: "center",
+  },
+
+  glow: {
+    position: "absolute",
+    width: "400px",
+    height: "400px",
+    background:
+      "radial-gradient(circle, rgba(0,212,255,0.4) 0%, transparent 70%)",
+    filter: "blur(100px)",
+  },
+
+  dashboard: {
+    width: "90%",
+    borderRadius: "16px",
+    position: "relative",
+    zIndex: 2,
+    boxShadow: "0 30px 60px rgba(0,212,255,0.3)",
+  },
+
+  features: {
+    display: "grid",
+    gap: "30px",
+    marginTop: "80px",
+  },
+
+  featureCard: {
+    display: "flex",
+    alignItems: "center",
+    gap: "20px",
+    padding: "20px",
+    borderRadius: "16px",
+    background: "rgba(255,255,255,0.08)",
+    backdropFilter: "blur(20px)",
+    border: "1px solid rgba(255,255,255,0.15)",
+  },
+
+  iconCircle: {
+    width: "50px",
+    height: "50px",
+    borderRadius: "12px",
+    background: "rgba(0,212,255,0.2)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "20px",
+  },
+
+  featureTitle: {
+    margin: 0,
+  },
+
+  featureDesc: {
+    margin: "5px 0 0",
+    opacity: 0.8,
+    fontSize: "14px",
+  },
+
+  footer: {
+    textAlign: "center",
+    margin: "60px 0 20px",
+    opacity: 0.6,
+    fontSize: "14px",
+  },
+};
